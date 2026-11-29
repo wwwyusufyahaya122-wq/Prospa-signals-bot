@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-TOKEN = os.environ.get("8592404859:AAEQlzydSQyUk1_VEi_mWL6Bp9YJt2aSeFg")
+TOKEN = os.environ.get("8592404859:AAH3pXBJvyBy5QR9KXtNQUseloUfdkRZ82U")
 
 def keep_alive():
     class H(BaseHTTPRequestHandler):
