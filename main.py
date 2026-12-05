@@ -5,9 +5,26 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("BOT_TOKEN")
 TD_KEY = os.environ.get("TWELVEDATA_API_KEY")
 
+# --- PREMIUM SYSTEM ---
+os.makedirs("/data", exist_ok=True)
+PREMIUM_FILE = "/data/premium.txt"
+MY_ID = 8776122415
+if not os.path.exists(PREMIUM_FILE):
+    open(PREMIUM_FILE, "w").write(str(MY_ID))
+
+def get_premium_users():
+    try:
+        with open(PREMIUM_FILE) as f:
+            return set(int(x.strip()) for x in f if x.strip())
+    except:
+        return {MY_ID}
+
+def is_premium(user_id):
+    return user_id in get_premium_users()
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(
-        "Prospa Signals Bot is online ✅\n\n"
+        "Halal Signals Bot is online ✅\n\n"
         "Send /signal for live XAUUSD signal\n"
         "Send /gold for Gold price only"
     )
@@ -49,7 +66,7 @@ def get_signal(symbol="XAU/USD"):
         tp, sl = price * 1.002, price * 0.998
 
     text = (
-        f"{emoji} PROSPA SIGNAL — {symbol}\n\n"
+        f"{emoji} HALAL SIGNAL — {symbol}\n\n"
         f"Signal: {sig}\n"
         f"Price: {price:.2f}\n"
         f"TP: {tp:.2f}\n"
@@ -61,6 +78,10 @@ def get_signal(symbol="XAU/USD"):
     return price, text
 
 async def signal(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    if not is_premium(user_id):
+        await update.message.reply_text("🔒 This signal na for Premium users only.\nContact admin to subscribe.")
+        return
     if not TD_KEY:
         await update.message.reply_text("No TWELVEDATA_API_KEY for FadeHost yet. Add am for Environment.")
         return
@@ -69,6 +90,10 @@ async def signal(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text(text)
 
 async def gold(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    user_id = update.effective_user.id
+    if not is_premium(user_id):
+        await update.message.reply_text("🔒 This signal na for Premium users only.\nContact admin to subscribe.")
+        return
     _, text = get_signal("XAU/USD")
     await update.message.reply_text(text)
 
