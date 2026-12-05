@@ -5,9 +5,9 @@ from telegram.ext import Application, CommandHandler, ContextTypes
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN") or os.environ.get("BOT_TOKEN")
 TD_KEY = os.environ.get("TWELVEDATA_API_KEY")
 
-# --- PREMIUM SYSTEM ---
-os.makedirs("/data", exist_ok=True)
-PREMIUM_FILE = "/data/premium.txt"
+# --- PREMIUM SYSTEM - Works for Bot-Hosting & Fadehost ---
+os.makedirs("data", exist_ok=True)
+PREMIUM_FILE = "data/premium.txt"
 MY_ID = 8776122415
 if not os.path.exists(PREMIUM_FILE):
     open(PREMIUM_FILE, "w").write(str(MY_ID))
